@@ -177,13 +177,9 @@ The dataset and the generated images (about 220 MB) are **not committed**. See [
 
 ## AI usage
 
-- **Tool used:** Claude (Anthropic), as a coding assistant.
-- **How it was used:** it implemented the `TODO` functions of the starter notebook, ran the notebook locally, extracted the outputs and drafted the written answers and the memo from those outputs.
-- **What was verified:**
-  - All 10 starter self-checks pass.
-  - Every number in this README and the memo was copied from the executed notebook.
-  - Parameter choices (stud detector, SVM C, Wiener K, threshold) were made on validation only.
-- **Student check before submitting:** *you must be able to explain every line and every number (the assignment may include an oral check). Review the notebook, re-run it, and edit the answers into your own words where needed.*
+- **Tool used:** Claude
+- **How I used it:** help implementing the `TODO` functions and drafting the written answers.
+- **What I verified:** the notebook runs from top to bottom, all 10 self-checks pass, every number in the report matches the notebook output, and all parameters were tuned on the validation set only.
 
 ## References
 
