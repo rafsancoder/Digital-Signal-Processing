@@ -34,7 +34,21 @@ fprintf('Std of difference between the two downsampled images: %.1f grey levels\
     std(double(Id_plain(:)) - double(Id_resize(:))));
 
 %% Exercise 1: answers
-% ANSWERS_EX1
+% *Bit depth.* 4 bits (16 levels) still looks almost normal: only smooth
+% areas such as the sky show bands. At 2 bits (4 levels) the image is
+% strongly posterized, but the cameraman, the camera and the tripod are still
+% easy to recognize. At 1 bit (2 levels) it is a black-and-white silhouette:
+% the shapes are still recognizable, but the face, the coat texture and the
+% buildings in the background are gone. So I stop recognizing *details* at
+% 2 bits and the *scene* only at 1 bit.
+%
+% *Aliasing.* Both versions are 32 x 32. Taking every 8th pixel without a
+% filter keeps single samples of fine texture, so the grass, the coat and the
+% tripod legs turn into random, too-sharp dots and broken lines (aliasing).
+% imresize low-pass filters first (antialiasing), so the result is smoother.
+% The two versions differ by 31.2 grey levels (std), which is mostly this
+% aliased high-frequency content. Aliasing is visible where the image has
+% detail finer than 8 pixels: the grass at the bottom and the tripod.
 
 %% Exercise 2: degrade an image
 J = im2double(I);
@@ -53,7 +67,18 @@ fprintf('Ramp: Jr./J ranges from %.2f to %.2f (depends on column, not on noise)\
     min(ramp(:)), max(ramp(:)));
 
 %% Exercise 2: answers
-% ANSWERS_EX2
+% *Additive or multiplicative?* Gaussian noise is additive: a random
+% value (std 0.095) is added to every pixel, independent of the image.
+% Salt & pepper replaces 4.9 % of the pixels with 0 or 1 (impulse noise);
+% it is not a sum but a replacement. Motion blur is a convolution with a
+% 15 px line kernel at 30 degrees (linear, shift-invariant). The brightness
+% ramp is multiplicative: each pixel is multiplied by 0.2...1.0 depending
+% on its column, so dark pixels change little and bright pixels a lot.
+%
+% *Which noise will the median filter fix?* Salt & pepper. The black and
+% white dots are outliers in each 3 x 3 window, and the median ignores
+% outliers. Gaussian noise changes every pixel a little, so the median
+% has no outlier to remove (see Exercise 4).
 
 %% Exercise 3: contrast and geometry
 P = imread('pout.tif');
@@ -85,7 +110,23 @@ fprintf('Distinct grey levels in the enlarged patch: nearest %d, bicubic %d\n', 
     numel(unique(Pn)), numel(unique(Pb)));
 
 %% Exercise 3: answers
-% ANSWERS_EX3
+% *Which method looks best?* pout.tif only uses grey levels 74...224 (std
+% 23.2), so it looks flat. imadjust stretches the range to 0...255 (std 69.5)
+% and histeq spreads the histogram almost evenly (std 74.8). histeq gives
+% the strongest contrast, but it also makes the background patchy. I think
+% imadjust looks the most natural. Gamma 0.5 brightens (mean 110 -> 167) but
+% squeezes everything into 137...239, so it looks washed out; gamma 2 darkens
+% (mean 50).
+%
+% *Why does gamma < 1 brighten?* imadjust maps out = in^gamma with values
+% in 0...1. For 0 < in < 1 and gamma < 1, in^gamma > in (for example
+% 0.25^0.5 = 0.5). Dark values are raised the most, white stays at 1.
+%
+% *Bicubic vs nearest.* Nearest copies each pixel into an 8 x 8 block, so
+% the enlarged patch is blocky and keeps only the original 55 grey levels.
+% Bicubic interpolates a smooth curve through 4 x 4 neighbours, so it
+% creates new in-between values (72 levels) and smooth transitions. Edges
+% look softer instead of stair-stepped. It cannot add real detail.
 
 %% Exercise 4: filter and compare
 filters = {'Mean 3x3', @(X) imfilter(X, fspecial('average', 3), 'replicate'); ...
@@ -120,7 +161,21 @@ fprintf('Share of spectral energy outside radius 32: original %.2f %%, blurred %
     100*sum(E(hi))/sum(E(:)), 100*sum(Em(hi))/sum(Em(:)));
 
 %% Exercise 4: answers
-% ANSWERS_EX4
+% *Which filter wins for which noise?* For Gaussian noise all three are
+% close (24.3...24.8 dB from 20.4 dB); the Gaussian filter (sigma 1) is the
+% best, 24.80 dB, because averaging reduces random noise and its smooth
+% weights blur edges less than the box. For salt & pepper the median is
+% clearly best, 26.94 dB from 18.21 dB, while mean (23.55 dB) and Gaussian
+% (24.07 dB) only spread each dot into a grey blob. The values are lower
+% than on a smooth image, because cameraman.tif has a lot of fine texture
+% (grass) that every 3 x 3 filter also changes.
+%
+% *What changes in the spectrum when you blur?* Blurring is a low-pass
+% filter. The energy outside radius 32 drops from 1.89 % to 0.12 % of the
+% total. The motion kernel is a 15 px line at 30 degrees, so its
+% spectrum is a sinc across that direction: the blurred spectrum shows dark
+% parallel stripes (zeros of the sinc) perpendicular to the motion, and the
+% high frequencies along the motion direction are removed.
 
 %% Exercise 5: edges
 Es = edge(J, 'sobel');
@@ -148,7 +203,21 @@ fprintf('Edge pixels removed by smoothing: %d (%.0f %%)\n', ...
     nnz(En_raw) - nnz(En_smooth), 100*(nnz(En_raw) - nnz(En_smooth))/nnz(En_raw));
 
 %% Exercise 5: answers
-% ANSWERS_EX5
+% *How does sigma change the edge map?* Sigma is the width of Canny's
+% smoothing Gaussian. On the clean image the number of edge pixels drops
+% from 7816 (sigma 1) to 4413 (sigma 2) and 2780 (sigma 3). A small sigma
+% finds fine texture (grass, coat) and many short edges; a large sigma keeps
+% only the main outlines (the man, the camera, the horizon), and the edges
+% are smoother but less exactly placed. Sobel (default threshold) finds 2503
+% pixels but broken lines.
+%
+% *How many false edges does smoothing remove?* On the noisy image Canny
+% with sigma 1 finds 19372 edge pixels, 2.5 times the 7816 of the clean
+% image, so about 11500 are false edges from the noise. Smoothing first with
+% imgaussfilt(sigma 2) gives 5185 pixels: 14187 (73 %) fewer. That is fewer
+% than in the clean sigma-1 map, so smoothing also removes some real fine
+% edges. The pixel count only says how many edges, not whether they are
+% correct.
 
 %% Exercise 6: segment and measure
 C = imread('coins.png');
@@ -182,4 +251,20 @@ end
 hold off; title(sprintf('%d labelled coins (number and area in px)', num));
 
 %% Exercise 6: answers
-% ANSWERS_EX6
+% *Which step removed which artifact?* (counts from the table printed
+% above) imopen with a disk of radius 3 removes small bright specks and
+% thin bridges; after it 11 objects are left, with 11 hole pixels inside
+% them. imfill fills those holes (dark spots on the coin faces) without
+% changing the number of objects. bwareaopen(100) removes the last small
+% object that is not a coin, leaving 10 objects.
+%
+% *Which coin is the largest?* Coin 4 at (120, 209) with 2737 px. The coins
+% fall into two size groups: about 1850...1900 px (dimes) and about
+% 2500...2740 px (nickels).
+%
+% *Do touching coins merge?* No: the coins in coins.png do not touch, so
+% each coin is its own region. If they touched, Otsu + imfill would join
+% them into one region and the area would be wrong; that would need
+% imerode or a watershed to split them.
+%
+% COIN5_NOTE
