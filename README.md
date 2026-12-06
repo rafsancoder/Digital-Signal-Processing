@@ -41,6 +41,7 @@ Lectures 01–04 use base MATLAB, except the Lecture 02 in-class script, which n
 | [Audio Analysis and AI](AudioAI/) | Option C: dog bark, spectrograms 512 vs 2048 (Python) | **Tested** – notebook executed, real results |
 | [Lecture 05 – Fourier](https://github.com/rafsancoder/lecture-5-fourier-assignment) | Fourier series, FFT, leakage, DTFT vs DFT (separate repo, as the teacher requires) | **Tested** in MATLAB R2026b |
 | [Lecture 06](Lecture06/) | FIR vs IIR low-pass on sensor data, 50 Hz hum notch on audio (report in README) | **Tested** in MATLAB R2026b |
+| [Lecture 06 – In-class](Lecture06_InClass/) | Low-pass 3.4 kHz on noisy speech WAV, SNR 0.0 → 4.0 dB | **Tested** in MATLAB R2026b |
 | Other Moodle labs and assignments | Image processing, Fourier, filtering | Pending – see tracker |
 
 MATLAB scripts were run in MATLAB Online (R2026b); the figures in each folder are the real output. The detailed status and the analysis of every assignment are in [ASSIGNMENT_TRACKER.md](ASSIGNMENT_TRACKER.md).

@@ -49,3 +49,6 @@ Lab11/data/*
 !Lab11/data/README.md
 *.pt
 *.zip
+
+# Lecture 6 in-class: WAV files come from the course audio package, not committed
+Lecture06_InClass/audio/
