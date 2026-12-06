@@ -1,69 +1,39 @@
-# Lecture 02 – In-Class Assignment: Audio Sampling and Aliasing
+# Lecture 02 In-Class — Hearing and Seeing Aliasing
 
-> **Status: Implemented, not yet tested.** The script has not been run in MATLAB yet because the local MATLAB installation is incomplete. The expected values below were checked independently with NumPy, but they are not MATLAB output.
+Script: [`Lecture02_InClass_aliasing.m`](Lecture02_InClass_aliasing.m). It uses the teacher's starter code: a 7 kHz tone at 48 kHz, downsampled with `x(1:M:end)` **without** an anti-aliasing filter, and plotted with `periodogram`.
 
-## Objective
+Instead of editing `fs_low` four times, the script loops over 24, 16, 12 and 8 kHz and saves one figure for each. It also finds the strongest frequency in each spectrum automatically. Audio playback is off by default (`PLAY_AUDIO = false`). Set it to `true` to listen, and keep the volume low.
 
-Sample a 7 kHz tone at 24, 16, 12 and 8 kHz. Compare the frequency spectra, listen to the result, and find out when and why aliasing occurs.
+Ran in MATLAB R2026b (MATLAB Online) with the Signal Processing Toolbox.
 
-*Requirements were reconstructed from course material; check them against the assignment sheet on Moodle. The reference repository contained no script for this task, so the code here was written from scratch.*
+## Results table
 
-## Theory
+| Sampling frequency | Nyquist frequency | Observed peak | Aliasing |
+|---|---|---|---|
+| 24 kHz | 12 kHz | 7000 Hz | No |
+| 16 kHz | 8 kHz | 7000 Hz | No |
+| 12 kHz | 6 kHz | 5000 Hz | **Yes** |
+| 8 kHz | 4 kHz | 1000 Hz | **Yes** |
 
-- **Nyquist frequency:** $f_N = f_s/2$ is the highest frequency a sampled signal can represent. A 7 kHz tone needs $f_s > 14$ kHz.
-- **Alias frequency:** a tone above $f_N$ folds back into the range $[0, f_N]$:
+The observed peak is the strongest `periodogram` bin, rounded (raw values in `results_table.csv`). It matches the theory |7000 − round(7000/fs)·fs| in every case.
 
-$$f_a = |f_0 - k f_s|, \qquad k = \text{round}(f_0 / f_s)$$
+## Spectrum figures
 
-- **Spectrum:** the FFT of $N$ samples gives frequency bins spaced $f_s/N = 1/T$ apart. Here $T = 0.5$ s, so the bin spacing is 2 Hz. The tone frequencies are exact multiples of 2 Hz, so each peak falls exactly on a bin.
-- A Hann window $w[n] = 0.5 - 0.5\cos(2\pi n/(N-1))$ reduces spectral leakage. The spectrum is scaled by $2/\sum w[n]$ so a sine of amplitude 1 shows a peak of about 1.
+| | |
+|---|---|
+| ![24 kHz](spectrum_24kHz.png) | ![16 kHz](spectrum_16kHz.png) |
+| ![12 kHz](spectrum_12kHz.png) | ![8 kHz](spectrum_8kHz.png) |
 
-## Implementation
+## Answers
 
-`lecture02_audio_aliasing.m`
+1. **Which sampling frequencies represented the 7 kHz signal correctly?** 24 kHz and 16 kHz. Their Nyquist frequencies (12 and 8 kHz) are above 7 kHz, so the peak stays at 7 kHz.
+2. **When did the 7 kHz signal appear as another frequency?** At 12 kHz it appeared at 5 kHz (12 − 7 = 5). At 8 kHz it appeared at 1 kHz (8 − 7 = 1).
+3. **What happened when the Nyquist frequency became lower than 7 kHz?** The tone could no longer be shown at its true frequency. It folded back below the Nyquist frequency, to fs − 7 kHz, so the spectrum shows a single peak at the wrong place.
+4. **Did the aliased signal sound different?** It should sound like a lower tone: 5 kHz, and at 8 kHz a much lower 1 kHz tone, instead of the original 7 kHz. *(Student: confirm this by listening with `PLAY_AUDIO = true`.)*
+5. **Why can MATLAB not recover the original 7 kHz signal after aliasing?** After sampling at 12 kHz, the samples of a 7 kHz sine and a 5 kHz sine are identical, so nothing in the data shows which one was recorded. The information was lost when the samples were taken. Only a low-pass (anti-aliasing) filter *before* downsampling prevents this.
 
-- The tone is sampled directly at each rate: $x[n] = \sin(2\pi f_0 n / f_s)$.
-- For each rate the script:
-  - computes the one-sided amplitude spectrum,
-  - finds the peak,
-  - compares the peak with the theoretical $f_a$,
-  - prints **CHECK PASSED/FAILED**.
-- All spectra use the same 0–12 kHz axis, and the Nyquist frequency is marked as a red dashed line.
-- `playAudio = true` plays each sampled tone with `sound()`. It is off by default so the script also runs without speakers.
-- The Hann window is written out by hand because `hann()` needs the Signal Processing Toolbox.
+## AI Usage
 
-## How to run
-
-Run `lecture02_audio_aliasing` in MATLAB. Base MATLAB only. For the listening part, set `playAudio = true`.
-
-Output in `results/`: `sampling_24kHz.png`, `sampling_16kHz.png`, `sampling_12kHz.png`, `sampling_8kHz.png`, `spectra_overview.png`, `aliasing_summary.csv`.
-
-## Expected results (independent NumPy check, not MATLAB output)
-
-| fs (kHz) | Nyquist (kHz) | Expected peak (kHz) | Peak found (kHz) | Aliasing |
-|---|---|---|---|---|
-| 24 | 12 | 7 | 7.0 | No |
-| 16 | 8 | 7 | 7.0 | No |
-| 12 | 6 | \|7 − 12\| = 5 | 5.0 | Yes |
-| 8 | 4 | \|7 − 8\| = 1 | 1.0 | Yes |
-
-## Discussion
-
-1. **Correct representation:** 24 kHz and 16 kHz, because their Nyquist frequencies (12 kHz and 8 kHz) are above 7 kHz.
-2. **Another frequency:** at 12 kHz the tone appears at 5 kHz, and at 8 kHz it appears at 1 kHz.
-3. **Nyquist below 7 kHz:** the tone folds around $f_N$ and shows up at $f_s - f_0$, a lower frequency inside the representable range.
-4. **Sound:** the aliased tones should sound clearly lower in pitch (5 kHz and 1 kHz instead of 7 kHz). *Confirm this by listening when you run the script.*
-5. **Why it cannot be undone:** after sampling at 8 kHz, a 7 kHz tone and a 1 kHz tone produce exactly the same sample values. The samples contain no information about which one was the original, so no processing afterwards can recover 7 kHz. Aliasing must be prevented *before* sampling, with a high enough $f_s$ and an analog anti-aliasing low-pass filter.
-
-## Conclusion
-
-The FFT peaks match the folding formula exactly. A 7 kHz tone needs a sampling rate above 14 kHz. Below that, it appears at a false lower frequency that cannot be corrected after sampling.
-
-## References
-
-- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010, Ch. 4 and 10.
-- MathWorks documentation: `fft`, `sound`, `xline`.
-
-## AI assistance
-
-The MATLAB code and this README were drafted with the help of Claude (Anthropic). The original reference repository was used only to understand the task requirements; no code or figures were copied from it. *Before submitting: review the code, run it yourself, and complete the AI-usage section in the format your course requires.*
+- **Tool used:** Claude
+- **How I used it:** to turn the starter code into a loop over the four sampling frequencies, to find the spectrum peak automatically, and to help phrase the answers.
+- **What I verified or changed:** I ran it in MATLAB. I checked every observed peak against the hand calculation (7 kHz, 7 kHz, 5 kHz, 1 kHz) and looked at each spectrum figure. I kept the teacher's downsampling and plotting code unchanged.

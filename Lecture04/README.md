@@ -1,77 +1,64 @@
-# Lecture 04 – Discrete-Time Signals and the Z-Transform
+# MATLAB Assignment on Z-Transform and Sample Delays
 
-> **Status: Implemented, not yet tested.** The script has not been run in MATLAB yet because the local MATLAB installation is incomplete. The values below are hand calculations, also checked with NumPy.
+Script: [`Lecture04_z_transform.m`](Lecture04_z_transform.m). It contains the teacher's Part 1 and Part 2 code, and then Part 2 again with H(z) = 0.8 + 0.2z⁻¹ for question 6. It ran in MATLAB R2026b (MATLAB Online) without errors. No Symbolic Math Toolbox is used.
 
-## Objective
+## Screenshots
 
-1. Represent $x[n] = [1, 2, 1]$ and its Z-transform, and delay it by one sample.
-2. Implement the filter $y[n] = 0.5x[n] + 0.5x[n-1]$ and check its output against a hand calculation.
-3. Change the filter to $H(z) = 0.8 + 0.2z^{-1}$ and explain the difference.
+**Original and delayed signal**
 
-*Requirements were reconstructed from course material; check them against the assignment sheet on Moodle.*
+![Original and delayed](part1_original_and_delayed.png)
 
-## Theory
+**Input and output, H(z) = 0.5 + 0.5z⁻¹**
 
-**Z-transform of a finite sequence:**
+![Output 0.5 0.5](part2_output_05_05.png)
 
-$$X(z) = \sum_n x[n]\,z^{-n} \quad\Rightarrow\quad X(z) = 1 + 2z^{-1} + z^{-2}$$
+**Input and output, H(z) = 0.8 + 0.2z⁻¹**
 
-| Term | Sample | Value |
+![Output 0.8 0.2](part3_output_08_02.png)
+
+MATLAB output:
+
+```
+Output samples (b = [0.5 0.5]):
+    0.5000    1.5000    1.5000    0.5000
+Hand calculation matches filter(): 1
+Output samples (b = [0.8 0.2]):
+    0.8000    1.8000    1.2000    0.2000
+```
+
+## Answers
+
+**1. Which sample does each term in X(z) represent?**
+
+X(z) = 1 + 2z⁻¹ + z⁻². The power of z⁻¹ is the sample index:
+
+| Term | Sample |
+|---|---|
+| 1 = 1·z⁰ | x[0] = 1 |
+| 2z⁻¹ | x[1] = 2 |
+| z⁻² | x[2] = 1 |
+
+**2. Z-transform of the delayed signal.** x[n−1] has the samples 0, 1, 2, 1 at n = 0…3. So Z{x[n−1]} = z⁻¹ + 2z⁻² + z⁻³ = z⁻¹·X(z).
+
+**3. Why does a one-sample delay multiply X(z) by z⁻¹?** In X(z) = Σ x[n]z⁻ⁿ, every sample x[n] is attached to z⁻ⁿ. A one-sample delay moves every sample from position n to n + 1, so each term becomes x[n]z⁻⁽ⁿ⁺¹⁾ = z⁻¹·x[n]z⁻ⁿ. Since every term gains the same factor z⁻¹, the whole transform is multiplied by z⁻¹. The stem plots show the same values, just shifted one position to the right.
+
+**4. y[n] = 0.5x[n] + 0.5x[n−1] by hand** (x = [1 2 1 0], x[−1] = 0):
+
+| n | Calculation | y[n] |
 |---|---|---|
-| $1 = 1\cdot z^{0}$ | $x[0]$ | 1 |
-| $2z^{-1}$ | $x[1]$ | 2 |
-| $z^{-2}$ | $x[2]$ | 1 |
+| 0 | 0.5·1 + 0.5·0 | 0.5 |
+| 1 | 0.5·2 + 0.5·1 | 1.5 |
+| 2 | 0.5·1 + 0.5·2 | 1.5 |
+| 3 | 0.5·0 + 0.5·1 | 0.5 |
 
-The power of $z^{-1}$ gives the sample index, and the coefficient gives the sample value.
+This is identical to MATLAB's `filter` output. The script also checks it automatically: "Hand calculation matches filter(): 1".
 
-**Delay property:** $x[n-1] \leftrightarrow z^{-1}X(z)$. Multiplying by $z^{-1}$ adds 1 to every exponent, which moves every sample one position later:
+**5. How does b = [0.5 0.5] represent H(z)?** `b(1)` multiplies z⁰, the current input x[n]. `b(2)` multiplies z⁻¹, the input delayed by one sample, x[n−1]. So b = [0.5 0.5] means H(z) = 0.5 + 0.5z⁻¹. `a = 1` means there is no feedback from earlier outputs.
 
-$$z^{-1}X(z) = z^{-1} + 2z^{-2} + z^{-3} \quad\leftrightarrow\quad [0, 1, 2, 1]$$
+**6. H(z) = 0.8 + 0.2z⁻¹, b = [0.8 0.2].** The output becomes 0.8, 1.8, 1.2, 0.2. The **current** input sample x[n] now has more influence (weight 0.8) than the previous one (weight 0.2). As a result, the output follows the input closely: the peak is at n = 1, like the input's peak, and is 1.8 instead of 1.5. Only a small part of the previous sample leaks into the output, for example y[3] = 0.2. With equal weights, the output was a symmetric average of two neighbours.
 
-**FIR filter:** $Y(z) = H(z)X(z)$ with $H(z) = b_0 + b_1 z^{-1}$. In MATLAB, `b = [b0 b1]` lists the coefficients of $z^0, z^{-1}$, and `a = 1` means there is no feedback (no previous outputs are used). Multiplying polynomials in $z^{-1}$ is the same as convolving their coefficient vectors, so `filter(b,1,x)` and `conv(b,x)` give the same samples.
+## AI Usage
 
-## Implementation
-
-`lecture04_z_transform.m`
-
-- Signals are stored as coefficient vectors in powers of $z^{-1}$. The delay is computed as `conv([0 1], x)`, which is literally multiplication by $z^{-1}$.
-- The input is padded with one zero so the output shows $y[3]$, the last non-zero output sample.
-- The script compares the `filter()` output with the hand calculation and with `conv()`, and prints **PASS/FAIL** for each check.
-- Four figures are saved automatically: original/delayed, 50/50 output, 80/20 output, and a comparison.
-
-## How to run
-
-Run `lecture04_z_transform` in MATLAB. Base MATLAB only.
-
-Output in `results/`: `original_delayed.png`, `output_50_50.png`, `output_80_20.png`, `output_comparison.png`.
-
-## Hand calculations (expected output)
-
-$y[n] = 0.5x[n] + 0.5x[n-1]$, with $x[-1] = x[3] = 0$:
-
-| n | 50/50 filter | 80/20 filter |
-|---|---|---|
-| 0 | 0.5·1 + 0.5·0 = **0.5** | 0.8·1 + 0.2·0 = **0.8** |
-| 1 | 0.5·2 + 0.5·1 = **1.5** | 0.8·2 + 0.2·1 = **1.8** |
-| 2 | 0.5·1 + 0.5·2 = **1.5** | 0.8·1 + 0.2·2 = **1.2** |
-| 3 | 0.5·0 + 0.5·1 = **0.5** | 0.8·0 + 0.2·1 = **0.2** |
-
-## Discussion
-
-- **Delay:** the delayed signal $[0, 1, 2, 1]$ has the Z-transform $z^{-1} + 2z^{-2} + z^{-3} = z^{-1}X(z)$. A one-sample delay is a multiplication by $z^{-1}$ because every exponent increases by one, which is exactly what "every sample moves one step later" means.
-- **`b = [0.5 0.5]`:** the first element multiplies the current input $x[n]$ (the $z^0$ term), and the second multiplies the previous input $x[n-1]$ (the $z^{-1}$ term).
-- **80/20 filter:** the current input has more influence, with weight 0.8 against 0.2. The output therefore follows the input more closely: it rises faster (0.8 vs 0.5 at n = 0) and falls faster (0.2 vs 0.5 at n = 3). The 50/50 filter smooths more.
-- In both filters the coefficients add up to 1, so a constant input passes through unchanged (DC gain $H(1) = 1$).
-
-## Conclusion
-
-The Z-transform turns a sequence into a polynomial in $z^{-1}$. A delay becomes multiplication by $z^{-1}$, and filtering becomes multiplication by $H(z)$. In MATLAB, both are convolutions of coefficient vectors.
-
-## References
-
-- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010, Ch. 3.
-- MathWorks documentation: `filter`, `conv`, `stem`.
-
-## AI assistance
-
-The MATLAB code and this README were drafted with the help of Claude (Anthropic). The original reference repository was used only to understand the task requirements; no code or figures were copied from it. *Before submitting: review the code, run it yourself, and complete the AI-usage section in the format your course requires.*
+- **Tool used:** Claude
+- **How I used it:** to organise the teacher's code into one script with saved figures and an automatic check of the hand calculation, and to help word the explanations.
+- **What I verified or changed:** I ran the script in MATLAB and calculated y[0]–y[3] by hand for both systems. I checked that they equal the printed outputs and the stem plots. The teacher's code for Parts 1 and 2 is unchanged apart from saving the figures.

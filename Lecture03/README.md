@@ -1,88 +1,42 @@
-# Lecture 03 – Convolution and Moving-Average Filtering
+# Lecture 03 — Discrete-Time Signal Operations and Convolution
 
-> **Status: Implemented, not yet tested.** The script has not been run in MATLAB yet because the local MATLAB installation is incomplete. The numbers below come from an independent NumPy check. NumPy uses a different random generator, so the noise-dependent values will differ slightly in MATLAB.
+Script: [`Lecture03_convolution.m`](Lecture03_convolution.m). It follows the teacher's starter code (`rng(1)`, clean = sin(0.1πn), noise 0.4·randn) and runs from beginning to end in MATLAB R2026b (MATLAB Online) without errors.
 
-## Objective
-
-Starting from a noisy sine wave $x[n] = \sin(0.1\pi n) + w[n]$:
-
-1. scale it by 2,
-2. delay it by 5 samples,
-3. smooth it with a 5-point moving average (convolution),
-4. compare 5-point and 15-point moving averages, and decide which is better.
-
-*Requirements were reconstructed from course material; check them against the assignment sheet on Moodle.*
-
-## Theory
-
-| Operation | Equation |
+| | |
 |---|---|
-| Scaling | $y[n] = a\,x[n]$ |
-| Delay | $y[n] = x[n - D]$ |
-| Convolution | $y[n] = \sum_k h[k]\,x[n-k]$ |
-| L-point moving average | $h[n] = 1/L$ for $n = 0,\dots,L-1$ |
+| ![Signal operations](signal_operations.png) | ![Signal delay](signal_delay.png) |
+| ![Noise filtering](noise_filtering.png) | ![Filter comparison](filter_comparison.png) |
 
-The impulse response $h[n]$ is the output of the system when the input is a single unit impulse $\delta[n]$. For a linear time-invariant system it describes the system completely: any output is the convolution of the input with $h$.
+Numbers printed by the script:
 
-**Frequency response of a moving average:**
+| Quantity | Value |
+|---|---|
+| max \|measured\| → max \|scaled\| | 1.759 → 3.517 (×2.0) |
+| Length before/after delay | 101 → 106 samples |
+| RMS error vs clean, noisy signal | 0.401 |
+| RMS error vs clean, 5-point filter | **0.183** |
+| RMS error vs clean, 15-point filter | 0.507 |
+| Amplitude of the clean sine kept, 5-point | 0.904 (theory 0.904) |
+| Amplitude of the clean sine kept, 15-point | 0.301 (theory 0.301) |
 
-$$|H(\omega)| = \left|\frac{\sin(L\omega/2)}{L\sin(\omega/2)}\right|$$
+The RMS errors are computed on samples 8–94, to leave out the edge effect of `'same'`. The theoretical amplitude kept by an L-point moving average at ω = 0.1π is |sin(Lω/2) / (L·sin(ω/2))|.
 
-The signal frequency is $\omega_0 = 0.1\pi$ rad/sample, a period of 20 samples:
+## Answers
 
-- 5-point: $|H(\omega_0)| \approx 0.904$, so the sine keeps about 90 % of its amplitude.
-- 15-point: $|H(\omega_0)| \approx 0.301$, so the sine keeps only about 30 % of its amplitude.
+1. **Which operation changed the signal amplitude?** Amplitude scaling (`scaled = 2*measured`). Every sample doubled: the peak went from 1.759 to 3.517. The frequency and the sample positions did not change, and the curve in `signal_operations.png` is just stretched vertically.
+2. **How did the five-sample delay change the signal?** I added 5 zeros in front: `delayed = [zeros(1,5) measured]`. The whole signal moved 5 samples to the **right**, i.e. later in time. Its shape is unchanged: the script checks that `delayed(6:end)` equals `measured` exactly. It also became 5 samples longer (106). In a real system, a delay comes from things like processing time, buffering, or the time a signal takes to travel along a cable or through the air.
+3. **What does h[n] represent?** The impulse response: the output the filter gives when the input is a single impulse δ[n]. For `h5 = ones(1,5)/5`, it is five samples of 0.2. It describes the filter completely, because any input is a sum of shifted, scaled impulses.
+4. **How did convolution change the noisy signal?** Each output sample became the average of 5 neighbouring input samples. Random noise partly cancels in the average, but the slowly varying sine does not. So the red curve in `noise_filtering.png` is much smoother and close to the clean sine. The RMS error fell from 0.401 to 0.183.
+5. **Differences between the 5-point and 15-point filters?** The 15-point output is the smoothest, with almost no small wiggles. However, its sine is only about 0.3 high instead of 1, and it no longer follows the clean signal. The 5-point output keeps about 90 % of the amplitude.
+6. **Which filter removed more noise?** The 15-point filter removed more of the random variation, because averaging 15 samples reduces noise more than averaging 5. But it also removed most of the signal.
+7. **Did the longer filter remove or distort useful information?** Yes. The sine has a period of 20 samples, so a 15-sample window averages most of one cycle and cancels the sine itself. Only 30.1 % of the amplitude remains, as predicted by the theoretical gain and measured on the clean sine. Its RMS error (0.507) is even larger than that of the unfiltered noisy signal (0.401).
+8. **Which filter would you recommend?** The **5-point filter**. It has the lowest error against the clean signal (0.183), removes most of the noise, and keeps 90 % of the amplitude with the correct shape. The filter length should stay well below the signal period, here 20 samples.
+9. **Real engineering application:** smoothing temperature or pressure sensor readings in an IoT device before they are displayed or used for an alarm threshold. The same idea also gives a simple trend line in measured data.
 
-For white noise with standard deviation $\sigma$, an L-point average reduces the standard deviation to $\sigma/\sqrt{L}$: 0.179 (L = 5) and 0.103 (L = 15) for $\sigma = 0.4$.
+## AI Usage
 
-## Implementation
+Tool used: Claude
 
-`lecture03_convolution.m`
+How I used it: to complete the TODO lines in the starter code, add the error and gain calculations, and help structure the answers.
 
-- `rng(1)` makes the noise reproducible.
-- Delay: zeros are prepended. The script checks that `delayed(n+5) == x(n)`.
-- `conv(x, h, 'same')` returns an output of the same length as the input, centred on each sample. The filter is therefore **non-causal**: it uses future samples, so it adds no delay. A real-time sensor filter cannot do this and would delay the signal by $(L-1)/2$ samples.
-- **Quantitative comparison:** over samples 10–89 (exactly 4 periods, away from the edge effects), the script measures:
-  - the remaining sine amplitude,
-  - the root-mean-square error (RMSE) against the clean signal.
-- The magnitude response of both filters is plotted with the signal frequency marked.
-
-## How to run
-
-Run `lecture03_convolution` in MATLAB. Base MATLAB only.
-
-Output in `results/`: `clean_and_noisy.png`, `signal_operations.png`, `signal_delay.png`, `noise_filtering.png`, `filter_comparison.png`, `frequency_response.png`, `filter_metrics.csv`.
-
-## Expected results (NumPy check, not MATLAB output)
-
-| Filter | Theory gain at ω₀ | Remaining sine amplitude | Theory noise std | RMSE vs clean |
-|---|---|---|---|---|
-| None (noisy) | 1.000 | ≈ 0.96 | 0.400 | ≈ 0.34 |
-| 5-point MA | 0.904 | ≈ 0.87 | 0.179 | **≈ 0.16** |
-| 15-point MA | 0.301 | ≈ 0.29 | 0.103 | ≈ 0.51 |
-
-## Discussion
-
-1. **Amplitude change:** only scaling changes the amplitude, by exactly a factor of 2. Note that the noise is doubled too, so the SNR does not change.
-2. **Delay:** the whole signal shifts 5 samples to the right and keeps the same shape. Real causes include processing time, communication latency and buffering.
-3. **Impulse response:** $h[n]$ is the system's response to a unit impulse. For the moving average it is the set of equal weights $1/L$.
-4. **Effect of convolution:** each output sample is the average of its neighbours, so the random variations partly cancel and the curve becomes smoother.
-5. **5-point vs 15-point:** the 15-point filter gives a smoother output, with less noise (0.10 vs 0.18).
-6. **Which removes more noise?** The 15-point filter does.
-7. **Does the longer filter remove useful information?** Yes, strongly. Its window (15 samples) is close to one full period of the signal (20 samples), so it averages over most of a cycle and cancels the sine itself: only about 30 % of the amplitude remains. Its output is actually **further from the clean signal than the unfiltered noisy signal** (RMSE ≈ 0.51 vs 0.34).
-8. **Recommendation:** the 5-point filter. It keeps about 90 % of the signal and more than halves the error (RMSE ≈ 0.16). A good rule is to keep the window clearly shorter than one period of the slowest signal of interest.
-9. **Application:** smoothing IoT sensor readings such as temperature, pressure or accelerometer data before display or threshold detection.
-
-## Conclusion
-
-Moving-average filtering is convolution with a rectangular impulse response. A longer window removes more noise but also attenuates the wanted signal. The best length depends on how the window compares with the signal period, and here the 5-point filter is the better choice.
-
-## References
-
-- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010, Ch. 2 and 5.
-- S. W. Smith, *The Scientist and Engineer's Guide to DSP*, Ch. 15 "Moving Average Filters", dspguide.com.
-- MathWorks documentation: `conv`, `rng`.
-
-## AI assistance
-
-The MATLAB code and this README were drafted with the help of Claude (Anthropic). The original reference repository was used only to understand the task requirements; no code or figures were copied from it. *Before submitting: review the code, run it yourself, and complete the AI-usage section in the format your course requires.*
+What I verified or changed: I ran the script in MATLAB. I checked that the measured amplitudes of the filtered clean sine (0.904 and 0.301) match the formula for the moving-average gain, and that the delayed signal is the same signal shifted by 5 samples. I compared every answer with the figures. I added the extra `signal_delay.png` figure so the delay can be seen.

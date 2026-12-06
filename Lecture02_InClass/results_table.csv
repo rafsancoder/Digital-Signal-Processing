@@ -1,0 +1,5 @@
+SamplingFrequency_kHz,NyquistFrequency_kHz,ObservedPeak_Hz,TheoreticalPeak_Hz,Aliasing
+24,12,7000.1220703125,7000,No
+16,8,7000,7000,No
+12,6,4999.8779296875,5000,Yes
+8,4,1000,1000,Yes

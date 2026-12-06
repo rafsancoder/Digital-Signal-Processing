@@ -1,0 +1,6 @@
+SamplingRate_Hz,NyquistSatisfied,SamplesPerCycle,ApparentFreq_Hz,MaxAbsSample
+15,No - aliasing,1.5,5,0.866025403784441
+20,Boundary (fs = 2f),2,10,5.87954259718047e-15
+25,Yes,2.5,10,0.951056516295156
+50,Yes,5,10,0.951056516295156
+100,Yes,10,10,0.951056516295156

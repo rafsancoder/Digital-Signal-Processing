@@ -1,87 +1,48 @@
-# Lecture 01 – Signal Visualization
+# Assignment 01 — Signal Visualization with MATLAB
 
-> **Status: Implemented, not yet tested.** The script has not been run in MATLAB yet because the local MATLAB installation is incomplete. The figures and printed values below will be added after a real run.
+Script: [`Lecture01_signal_visualization.m`](Lecture01_signal_visualization.m). It runs from beginning to end in MATLAB R2026b (MATLAB Online) without errors and saves the PNGs next to itself.
 
-## Objective
+Model of every signal: x(t) = A·sin(2πft), sampled densely (1000 points per second) so the plots look continuous.
 
-Create, plot and interpret simple sine waves in MATLAB:
+## Task 1 — Sine wave (A = 1, f = 5 Hz, 1 s)
 
-1. Plot a 5 Hz sine wave with amplitude 1 for 1 second.
-2. Compare sine waves of 2, 5 and 10 Hz.
-3. Compare amplitudes 0.5, 1 and 2 at the same frequency.
-4. Add random noise to a sine wave and compare it with the clean signal.
-5. Save the figures as PNG files.
+![Task 1](task1_sine_5Hz.png)
 
-*Requirements were reconstructed from course material; check them against the assignment sheet on Moodle.*
+## Task 2 — Different frequencies (2, 5, 10 Hz)
 
-## Theory
+![Frequency comparison](frequency_comparison.png)
 
-A continuous sine wave is
+- **Which signal changes fastest?** The 10 Hz signal. It completes 10 cycles in 1 s (period 0.1 s), against 5 cycles for 5 Hz and 2 cycles for 2 Hz. The script prints these cycle counts.
+- **Which signal has the lowest frequency?** The 2 Hz signal (period 0.5 s).
+- **How can you see the difference in the plots?** All three plots share the same time axis, so you can count the peaks in one second. More peaks, closer together, means a higher frequency. The height is the same in all three.
 
-$$x(t) = A \sin(2\pi f t)$$
+## Task 3 — Different amplitudes (0.5, 1, 2 at 5 Hz)
 
-| Symbol | Meaning | Unit |
-|---|---|---|
-| $A$ | amplitude (peak value) | same unit as the signal |
-| $f$ | frequency, cycles per second | Hz |
-| $T = 1/f$ | period, duration of one cycle | s |
+![Amplitude comparison](amplitude_comparison.png)
 
-- Over a duration $D$, the wave completes $f \cdot D$ cycles. Higher frequency means more cycles in the same time.
-- Changing $A$ scales the height only. The zero crossings and the period do not change.
-- Additive noise: $x_\text{noisy}(t) = x(t) + w(t)$, where $w$ is zero-mean Gaussian noise with standard deviation $\sigma$.
-- Signal-to-noise ratio: $\text{SNR} = 10\log_{10}(P_\text{signal}/P_\text{noise})$. For a sine wave, $P_\text{signal} = A^2/2$. For the noise, $P_\text{noise} = \sigma^2$.
-  With $A = 1$ and $\sigma = 0.3$: $\text{SNR} = 10\log_{10}(0.5/0.09) \approx 7.45$ dB.
+- **Which signal has the largest amplitude?** A = 2. The measured peaks are 0.500, 1.000 and 2.000 (printed by the script). All subplots use the same y-axis (−2.2…2.2), so the heights can be compared directly.
+- **Does changing amplitude change frequency?** No. All three cross zero at the same times and have 5 peaks per second. Only the height changes.
+- **Real-world example:** loudness in audio. A microphone signal with twice the amplitude is louder, but the pitch is the same. In a vibration sensor, a larger amplitude can mean a fault is getting worse.
 
-## Implementation
+## Task 4 — Clean vs noisy
 
-`lecture01_signal_visualization.m`
+![Clean vs noisy](clean_vs_noisy_signal.png)
 
-- The time vector uses 1000 points per second. That is much finer than the highest frequency (10 Hz), so the curves look continuous.
-- Task 2 and Task 3 use loops instead of repeated code.
-- In Task 3 every subplot uses the **same y-axis limits**. Without this, MATLAB rescales each subplot and all three waves look equally tall, which would hide the amplitude difference.
-- `rng(0)` fixes the random noise so the figures are reproducible.
-- The script prints the number of cycles for each frequency, the peak value for each amplitude, and the theoretical and measured SNR.
-- Figures are written to `results/` next to the script, so the script works from any current folder.
+Gaussian noise with standard deviation 0.3 was added (`rng(0)`, so the same noise on every run). The signal-to-noise ratio is 7.45 dB, both in theory (10·log10((1²/2)/0.3²)) and as measured.
 
-## How to run
+- **What changed after adding noise?** The smooth curve became jagged. Each sample moves randomly up or down, and the peaks are no longer all exactly 1.
+- **Can you still recognize the original signal?** Yes. The 5 Hz shape and the 5 peaks per second are still clearly visible, because the signal power is about 5.6 times the noise power.
+- **Real-world source of noise:** thermal noise in electronic components, or electrical interference from power lines and motors picked up by sensor cables.
 
-1. Open MATLAB and go to this folder (or open the script).
-2. Run `lecture01_signal_visualization`.
-3. Base MATLAB only, no toolboxes required.
+## Task 5 — Saved figures
 
-Output files in `results/`:
+`frequency_comparison.png`, `amplitude_comparison.png`, `clean_vs_noisy_signal.png` (plus `task1_sine_5Hz.png`).
 
-| File | Content |
-|---|---|
-| `task1_sine_5Hz.png` | Task 1 |
-| `frequency_comparison.png` | Task 2 |
-| `amplitude_comparison.png` | Task 3 |
-| `clean_vs_noisy_signal.png` | Task 4 |
+## AI Usage
 
-## Expected results (theory, to be confirmed by the MATLAB run)
-
-| Check | Expected value |
-|---|---|
-| Cycles in 1 s at 2 / 5 / 10 Hz | 2 / 5 / 10 |
-| max \|x\| for A = 0.5 / 1 / 2 | 0.5 / 1 / 2 |
-| SNR, theory | 7.45 dB |
-| SNR, measured | close to 7.45 dB (varies slightly because the noise is random) |
-
-## Discussion
-
-- **Frequency:** the 10 Hz wave changes fastest and the 2 Hz wave has the lowest frequency. The difference is visible as the number of complete cycles in the same 1 s window.
-- **Amplitude:** amplitude 2 gives the largest wave. Changing the amplitude does not change the frequency: the zero crossings stay at the same times. A real example is audio, where amplitude relates to loudness, or a sensor whose output voltage amplitude represents the measured quantity.
-- **Noise:** the noisy signal is irregular, but at an SNR of about 7 dB the 5 Hz pattern is still clearly visible. Typical noise sources are thermal noise in electronics, electromagnetic interference from mains wiring and motors, and quantization in an ADC.
-
-## Conclusion
-
-Frequency controls how fast a signal oscillates, and amplitude controls how large it is. The two are independent. Additive noise hides details of the signal, and the SNR gives a single number for how strong the signal is compared with the noise.
-
-## References
-
-- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010.
-- MathWorks documentation: `sin`, `plot`, `tiledlayout`, `randn`, `rng`, `exportgraphics`.
-
-## AI assistance
-
-The MATLAB code and this README were drafted with the help of Claude (Anthropic). The original reference repository was used only to understand the task requirements; no code or figures were copied from it. *Before submitting: review the code, run it yourself, and complete the AI-usage section in the format your course requires.*
+- **AI Tool Used:** Claude
+- **Prompt:** "Write a MATLAB script for this assignment (sine waves of different frequency and amplitude, a noisy signal, save the PNG files) and explain how to check that the plots are correct."
+- **What AI Suggested:** a script with one section per task, a dense time vector, `tiledlayout` subplots with the same y-limits for the amplitude comparison, a fixed random seed, and an SNR check against theory.
+- **Did the code work immediately?** Yes, after one change. The first export from MATLAB Online produced dark-theme figures.
+- **What did you modify?** I forced a light figure theme before saving and saved the PNGs in the `Lecture01` folder instead of a `results` subfolder.
+- **How did you verify the result?** I ran the script in MATLAB. I checked that the printed cycle counts (2, 5, 10), the peak values (0.5, 1, 2) and the SNR (7.45 dB in theory and as measured) match the plots, and I counted the peaks in each figure.

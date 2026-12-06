@@ -9,13 +9,13 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 
 - **AI is allowed, including Claude.** Verification is mandatory. Each README needs an **AI Usage** section in the format the assignment asks for. You must be able to explain every line orally.
 - Most assignments are submitted as a **GitHub URL on Moodle**, with no PDF. The Z-Transform problem set is the exception.
-- The repository must be **accessible to the lecturer**. It is currently private, so add the lecturer as a collaborator or make it public before submitting.
+- The repository must be **accessible to the lecturer**. It is public.
 
 ## Environment blockers
 
 | Blocker | Affects |
 |---|---|
-| MATLAB R2025a install is incomplete (no `MATLAB.exe`, no toolboxes) | Every MATLAB assignment: none can be Tested |
+| Local MATLAB R2025a install is incomplete. **Workaround:** MATLAB Online (R2026b) on the student account has Signal Processing, Image Processing, Deep Learning and Computer Vision toolboxes | Resolved for running scripts |
 | Signal Processing Toolbox needed (`periodogram`, `fir1`, `butter`, `freqz`, `filtfilt`) | L02 in-class starter code, L06 filtering |
 | Image Processing Toolbox needed | Labs 1–10, In-class exercises, Individual Image assignment |
 | Deep Learning Toolbox + pretrained models (DnCNN, SqueezeNet, SID) | Labs 7, 8, 10 |
@@ -25,11 +25,11 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 
 | # | Moodle assignment | Type | Needs | Repo folder | Status |
 |---|---|---|---|---|---|
-| 1 | Assignment 01 — Signal Visualization | MATLAB | base | `Lecture01/` | Implemented, not tested. **Rework:** script name `Lecture01_signal_visualization.m`, PNGs in folder root, AI-usage format |
-| 2 | Lecture 02 — Sampling and Aliasing | MATLAB | base | `Lecture02/` | Implemented, not tested. **Rework:** required structure is `Lecture02/` (not `Lecture02/Assignment/`), PNGs in root, README sections fixed by teacher |
-| 3 | Lecture 02 In-class — Hearing and Seeing Aliasing | MATLAB | Signal Proc. TB (`periodogram`) | `Lecture02_InClass/` | Implemented, not tested. **Rework:** teacher's starter downsamples a 48 kHz signal with `x(1:M:end)`; follow that |
-| 4 | Lecture 03 — Signal Operations and Convolution | MATLAB | base | `Lecture03/` | Implemented, not tested. **Rework:** script `Lecture03_convolution.m`, PNGs in root, teacher's AI-usage format |
-| 5 | MATLAB Assignment on Z Transform and Sample Delays | MATLAB | base | `Lecture04/` | Implemented, not tested. README needs plot screenshots |
+| 1 | Assignment 01 — Signal Visualization | MATLAB | base | `Lecture01/` | **Tested** (MATLAB Online R2026b, 2026-12-06) |
+| 2 | Lecture 02 — Sampling and Aliasing | MATLAB | base | `Lecture02/` | **Tested** (MATLAB Online R2026b, 2026-12-06) |
+| 3 | Lecture 02 In-class — Hearing and Seeing Aliasing | MATLAB | Signal Proc. TB (`periodogram`) | `Lecture02_InClass/` | **Tested** (MATLAB Online R2026b). Student should confirm the listening answer with `PLAY_AUDIO = true` |
+| 4 | Lecture 03 — Signal Operations and Convolution | MATLAB | base | `Lecture03/` | **Tested** (MATLAB Online R2026b, 2026-12-06) |
+| 5 | MATLAB Assignment on Z Transform and Sample Delays | MATLAB | base | `Lecture04/` | **Tested** (MATLAB Online R2026b, 2026-12-06), README has screenshots |
 | 6 | Z-Transform Problem Assignment (10 problems) | **Hand-written PDF to Moodle** | – | – | **Student only.** Solve by hand, scan, upload `Firstname_Lastname_ZTransform.pdf` |
 | 7 | Lecture 5 — Fourier (Series, DTFT, DFT), 4 exercises | MATLAB | base | teacher asks for repo **`lecture-5-fourier-assignment`** | Pending. Exercise 3 needs **d = last digit of student number** |
 | 8 | Lecture 6 — Practical Digital Filtering (FIR vs IIR, 50 Hz hum) | MATLAB + 3–5 page report | Signal Proc. TB | `Lecture06/` | Pending |
@@ -54,6 +54,6 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 
 Quizzes and final exams (Practice Quiz, Final Exam A/B) are for the student only and are not covered here.
 
-## Notes on the existing Lecture 01–04 work
+## Notes on Lecture 01–04
 
-The scripts are mathematically correct (checked with NumPy). However, they were written before the official instructions were available, and they differ from them in file names, folder layout and README format. They will be reworked to match the teacher's required structure. The analysis findings stay valid, for example the Lecture 03 result that the 15-point filter removes ~70 % of the wanted sine.
+Reworked on 2026-12-06 to the official file names, folder layout and README formats, then run in MATLAB Online. Figures in each folder are the real output of that run.
