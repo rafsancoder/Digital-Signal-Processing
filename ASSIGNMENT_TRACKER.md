@@ -48,7 +48,7 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 | 21 | Lab 10 — Low-light enhancement (SID model) | MATLAB | Image Proc. + Deep Learning TB, `Example_03.png` on Moodle | `Lab10/` | Pending |
 | 22 | Individual Assignment — Audio Analysis and AI (choose A/B/C) | **Python notebook** | Python, lecture notebook + audio ZIP from Moodle | `AudioAI/` | **Tested** (Option C, executed 2026-12-06). Student must add own listening note in notebook section 5 |
 | 23 | Individual Assignment — Image Processing Fundamentals (choose A/B/C) | MATLAB Live Script + PDF | Image Proc. TB | `ImageFundamentals/` | Pending |
-| 24 | In-class exercises (6 exercises) | MATLAB Live Script + PDF | Image Proc. TB | `exercises/` | Pending |
+| 24 | In-class exercises (6 exercises) | MATLAB Live Script + PDF | Image Proc. TB | `exercises/` | **Tested** (MATLAB Online R2026b, 2026-12-06): executed `exercises.mlx` + `exercises.pdf` |
 | 25 | LAB 11 — Studded Tire Checkpoint (classical vs YOLO, final project) | **Python notebook** | Python, OpenCV, scikit-image, scikit-learn, Ultralytics | `Lab11/` | **Tested** (executed end-to-end 2026-12-06; all self-checks PASS). Optional bonus not attempted |
 | 26 | Project GitHub Link Submission | Moodle link | – | – | **Due within ~9 h of 2026-12-06 (≈ 23:00 local)**. Student submits the link |
 

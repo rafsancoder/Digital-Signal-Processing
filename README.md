@@ -43,6 +43,7 @@ Lectures 01–04 use base MATLAB, except the Lecture 02 in-class script, which n
 | [Lecture 06](Lecture06/) | FIR vs IIR low-pass on sensor data, 50 Hz hum notch on audio (report in README) | **Tested** in MATLAB R2026b |
 | [Lecture 06 – In-class](Lecture06_InClass/) | Low-pass 3.4 kHz on noisy speech WAV, SNR 0.0 → 4.0 dB | **Tested** in MATLAB R2026b |
 | [Lab 1](Lab01/) – [Lab 5](Lab05/) | Image as 2D signal, 2D convolution, fft2 filtering, noise filtering, edges and Otsu (teacher code + figures + reflections) | **Tested** in MATLAB R2026b |
+| [In-class exercises](exercises/) | 6 image exercises (quantization, noise, contrast, filters/PSNR, edges, coin segmentation): executed Live Script + PDF | **Tested** in MATLAB R2026b |
 | Other Moodle labs and assignments | Image processing, Fourier, filtering | Pending – see tracker |
 
 MATLAB scripts were run in MATLAB Online (R2026b); the figures in each folder are the real output. The detailed status and the analysis of every assignment are in [ASSIGNMENT_TRACKER.md](ASSIGNMENT_TRACKER.md).

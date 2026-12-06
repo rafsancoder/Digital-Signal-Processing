@@ -17,7 +17,7 @@ Ran in **MATLAB R2026b (MATLAB Online)** with the Image Processing Toolbox. Imag
 | 3 Contrast | `pout.tif` std 23.2 → `imadjust` 69.5, `histeq` 74.8. Enlarged 40×40 patch: 55 grey levels (nearest) vs 72 (bicubic) |
 | 4 Filters (PSNR, dB) | Gaussian noise 20.42 → mean 24.38, Gaussian 24.80, median 24.29. Salt and pepper 18.21 → mean 23.55, Gaussian 24.07, **median 26.94**. Blur cuts spectral energy outside radius 32 from 1.89 % to 0.12 % |
 | 5 Edges | Canny σ = 1/2/3: 7816 / 4413 / 2780 edge pixels. Noisy image: 19372 → 5185 after smoothing (−73 %) |
-| 6 Coins | Otsu level 0.494. 15 objects → 10 after cleaning. Largest coin: 2737 px |
+| 6 Coins | Otsu level 0.494. 15 objects → 10 after cleaning. Largest coin: 2737 px. One dark coin is measured as only 440 px, because `imopen` breaks its ring-shaped Otsu mask before `imfill`. With `imfill` first it measures 1810 px, the same size as the other dimes |
 
 The short answers to the "Think about" questions are in the Live Script, after each exercise.
 
