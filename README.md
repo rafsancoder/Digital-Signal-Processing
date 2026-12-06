@@ -1,0 +1,47 @@
+# Digital Signal Processing – Course Assignments
+
+MATLAB solutions and reports for the Digital Signal Processing course (IoT engineering).
+
+## Objectives
+
+- Implement each assignment as a clear, commented MATLAB script that an undergraduate can explain line by line.
+- Check numerical results against theory inside the scripts (printed checks, CSV tables).
+- Document each assignment with theory, equations, results and discussion.
+
+## Software requirements
+
+| Software | Needed for |
+|---|---|
+| MATLAB R2020a or newer (developed for R2025a) | all scripts (`exportgraphics`, `tiledlayout`, `xline`) |
+| Image Processing Toolbox | Lecture 08–12 (not yet implemented) |
+| Deep Learning Toolbox | Lecture 10 and 12 (not yet implemented) |
+
+Lectures 01–04 use **base MATLAB only**.
+
+## How to run
+
+1. Clone the repository:
+   ```powershell
+   git clone https://github.com/rafsancoder/Digital-Signal-Processing.git
+   ```
+2. Open MATLAB and run the script in the assignment folder, for example `Lecture03/lecture03_convolution.m`.
+3. Each script saves its figures and tables to a `results/` folder next to the script. Paths are built with `fullfile`, so they work on Windows, macOS and Linux and do not depend on MATLAB's current folder.
+
+## Assignments
+
+| Assignment | Topic | Status |
+|---|---|---|
+| [Lecture 01](Lecture01/) | Sine waves: frequency, amplitude, noise | Implemented, not tested |
+| [Lecture 02 – Assignment](Lecture02/Assignment/) | Sampling a 10 Hz sine, Nyquist, aliasing | Implemented, not tested |
+| [Lecture 02 – In-class](Lecture02/InClass_Audio_Sampling/) | Sampling a 7 kHz tone, FFT spectra | Implemented, not tested |
+| [Lecture 03](Lecture03/) | Convolution, moving-average filters | Implemented, not tested |
+| [Lecture 04](Lecture04/) | Z-transform, delay, FIR filter | Implemented, not tested |
+| Lecture 08 Ex 1–7, Lecture 10–12 labs | Image processing | Pending |
+
+"Not tested" means the script has not yet been run in MATLAB. The detailed status and the analysis of every assignment are in [ASSIGNMENT_TRACKER.md](ASSIGNMENT_TRACKER.md).
+
+## Source attribution
+
+- Assignment requirements were reconstructed from the public repository [eurusfox-24/Digital-Signal-Processing-CourseRepo](https://github.com/eurusfox-24/Digital-Signal-Processing-CourseRepo). That repository has no license, so no code, figures or images were copied from it. All code here was written independently.
+- Theory follows A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., and the MathWorks MATLAB documentation.
+- Code and documentation were drafted with the help of Claude (Anthropic). See the "AI assistance" section in each assignment.

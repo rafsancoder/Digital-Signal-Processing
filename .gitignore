@@ -1,0 +1,45 @@
+# MATLAB temporary, autosave and cache files
+*.asv
+*.m~
+*.autosave
+*.slxc
+*.mex*
+slprj/
+codegen/
+sccprj/
+*.mlx~
+*.tmp
+
+# MATLAB Project / editor state
+resources/project/*/
+*.prj.bak
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python caches (notebook labs)
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Operating system files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*.json
+*token*.txt
+
+# Note: results/*.png and results/*.csv are deliverables and ARE committed.
