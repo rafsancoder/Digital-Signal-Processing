@@ -31,7 +31,7 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 | 4 | Lecture 03 — Signal Operations and Convolution | MATLAB | base | `Lecture03/` | **Tested** (MATLAB Online R2026b, 2026-12-06) |
 | 5 | MATLAB Assignment on Z Transform and Sample Delays | MATLAB | base | `Lecture04/` | **Tested** (MATLAB Online R2026b, 2026-12-06), README has screenshots |
 | 6 | Z-Transform Problem Assignment (10 problems) | **Hand-written PDF to Moodle** | – | – | **Student only.** Solve by hand, scan, upload `Firstname_Lastname_ZTransform.pdf` |
-| 7 | Lecture 5 — Fourier (Series, DTFT, DFT), 4 exercises | MATLAB | base | teacher asks for repo **`lecture-5-fourier-assignment`** | Pending. Exercise 3 needs **d = last digit of student number** |
+| 7 | Lecture 5 — Fourier (Series, DTFT, DFT), 4 exercises | MATLAB | base | separate repo [rafsancoder/lecture-5-fourier-assignment](https://github.com/rafsancoder/lecture-5-fourier-assignment) | **Tested** (MATLAB Online R2026b, 2026-12-06), d = 2. Submit that repo's URL on Moodle |
 | 8 | Lecture 6 — Practical Digital Filtering (FIR vs IIR, 50 Hz hum) | MATLAB + 3–5 page report | Signal Proc. TB | `Lecture06/` | Pending |
 | 9 | Lecture 6 In-class — Inspect and filter a WAV file | MATLAB | Signal Proc. TB (or base) | `Lecture06_InClass/` | Pending. Needs a WAV file (teacher's or own recording) |
 | 10 | MATLAB Signal Processing Onramp | MathWorks online course | – | – | **Student only** (take the course yourself, submit certificate) |
