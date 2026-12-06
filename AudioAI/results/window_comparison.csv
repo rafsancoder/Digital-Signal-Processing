@@ -1,0 +1,3 @@
+window_samples,window_ms,bin_spacing_Hz,energy_above_10pct_duration_ms,strongest_peak_Hz,peak_width_half_power_Hz
+512,32.0,31.2,110.0,843.8,93.8
+2048,128.0,7.8,140.0,851.6,15.6

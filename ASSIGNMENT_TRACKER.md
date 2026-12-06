@@ -46,7 +46,7 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 | 19 | Lab 8 — Hybrid K-means + SqueezeNet | MATLAB | Image Proc. + Deep Learning TB + SqueezeNet | `Lab08/` | Pending |
 | 20 | Lab 9 — Tire stud detector without AI | MATLAB | Image Proc. TB + 2 teacher images on Moodle | `Lab09/` | Pending (images to download) |
 | 21 | Lab 10 — Low-light enhancement (SID model) | MATLAB | Image Proc. + Deep Learning TB, `Example_03.png` on Moodle | `Lab10/` | Pending |
-| 22 | Individual Assignment — Audio Analysis and AI (choose A/B/C) | **Python notebook** | Python, lecture notebook + audio ZIP from Moodle | `AudioAI/` | Pending. **Can be tested without MATLAB** |
+| 22 | Individual Assignment — Audio Analysis and AI (choose A/B/C) | **Python notebook** | Python, lecture notebook + audio ZIP from Moodle | `AudioAI/` | **Tested** (Option C, executed 2026-12-06). Student must add own listening note in notebook section 5 |
 | 23 | Individual Assignment — Image Processing Fundamentals (choose A/B/C) | MATLAB Live Script + PDF | Image Proc. TB | `ImageFundamentals/` | Pending |
 | 24 | In-class exercises (6 exercises) | MATLAB Live Script + PDF | Image Proc. TB | `exercises/` | Pending |
 | 25 | LAB 11 — Studded Tire Checkpoint (classical vs YOLO, final project) | **Python notebook** | Python, OpenCV, scikit-image, scikit-learn, Ultralytics | `Lab11/` | **Tested** (executed end-to-end 2026-12-06; all self-checks PASS). Optional bonus not attempted |

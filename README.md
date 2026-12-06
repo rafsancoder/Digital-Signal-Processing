@@ -14,7 +14,7 @@ MATLAB solutions and reports for the Digital Signal Processing course (IoT engin
 |---|---|
 | MATLAB R2020a or newer (developed for R2025a) | all scripts (`exportgraphics`, `tiledlayout`, `xline`) |
 | Image Processing Toolbox | image-processing labs (not yet implemented) |
-| Python 3.10 + packages in `Lab11/requirements.txt` | Lab 11 |
+| Python 3.10 + `requirements.txt` in each Python folder | Lab 11, AudioAI |
 | Deep Learning Toolbox | Lecture 10 and 12 (not yet implemented) |
 
 Lectures 01–04 use **base MATLAB only**.
@@ -38,6 +38,7 @@ Lectures 01–04 use **base MATLAB only**.
 | [Lecture 03](Lecture03/) | Convolution, moving-average filters | Implemented, not tested |
 | [Lecture 04](Lecture04/) | Z-transform, delay, FIR filter | Implemented, not tested |
 | [Lab 11 – Studded Tire Checkpoint](Lab11/) | Classical image processing vs YOLO, robustness study (Python) | **Tested** – notebook executed, real results |
+| [Audio Analysis and AI](AudioAI/) | Option C: dog bark, spectrograms 512 vs 2048 (Python) | **Tested** – notebook executed, real results |
 | Other Moodle labs and assignments | Image processing, Fourier, filtering | Pending – see tracker |
 
 "Not tested" means the script has not yet been run in MATLAB. The detailed status and the analysis of every assignment are in [ASSIGNMENT_TRACKER.md](ASSIGNMENT_TRACKER.md).
