@@ -7,15 +7,12 @@
 % Apparent frequency:  fa = | f - k*fs |,  k = round(f / fs)
 %   (the sampled signal is indistinguishable from a sine at fa)
 %
-% Requires base MATLAB only. Figures are saved to ./results.
+% Requires base MATLAB only. Figures are saved next to this script.
 
 clear; clc; close all;
 
 scriptFolder  = fileparts(mfilename('fullpath'));
-resultsFolder = fullfile(scriptFolder, 'results');
-if ~exist(resultsFolder, 'dir')
-    mkdir(resultsFolder);
-end
+resultsFolder = scriptFolder;   % PNGs are saved next to the script, as the assignment requires
 
 %% Original ("analog") signal
 signalFreq = 10;                          % Hz
@@ -113,7 +110,12 @@ legend(ax, legendText, 'Location', 'eastoutside');
 grid(ax, 'on');
 end
 
+%% Local function
 function saveFigure(fig, folder, fileName)
-% Save a figure as a PNG file at 150 dpi.
+% Save a figure as a PNG file at 150 dpi, always with a light theme
+% (MATLAB Online and dark-mode desktops otherwise export black figures).
+if exist('theme', 'file') || exist('theme', 'builtin')
+    theme(fig, 'light');
+end
 exportgraphics(fig, fullfile(folder, fileName), 'Resolution', 150);
 end

@@ -5,16 +5,12 @@
 % Model of a sine wave:   x(t) = A * sin(2*pi*f*t)
 %   A = amplitude (peak value), f = frequency in Hz, t = time in seconds
 %
-% Run from any folder: figures are saved to the "results" folder that
-% sits next to this script. Requires base MATLAB only.
+% Run from any folder: figures are saved next to this script. Requires base MATLAB only.
 
 clear; clc; close all;
 
 scriptFolder  = fileparts(mfilename('fullpath'));
-resultsFolder = fullfile(scriptFolder, 'results');
-if ~exist(resultsFolder, 'dir')
-    mkdir(resultsFolder);
-end
+resultsFolder = scriptFolder;   % PNGs are saved next to the script, as the assignment requires
 
 rng(0);   % fixed random seed so the noisy signal is the same on every run
 
@@ -122,6 +118,10 @@ fprintf('\nFigures saved to: %s\n', resultsFolder);
 
 %% Local function
 function saveFigure(fig, folder, fileName)
-% Save a figure as a PNG file at 150 dpi.
+% Save a figure as a PNG file at 150 dpi, always with a light theme
+% (MATLAB Online and dark-mode desktops otherwise export black figures).
+if exist('theme', 'file') || exist('theme', 'builtin')
+    theme(fig, 'light');
+end
 exportgraphics(fig, fullfile(folder, fileName), 'Resolution', 150);
 end
