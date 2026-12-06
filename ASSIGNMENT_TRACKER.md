@@ -36,11 +36,11 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 | 9 | Lecture 6 In-class — Inspect and filter a WAV file | MATLAB | Signal Proc. TB (or base) | `Lecture06_InClass/` | **Tested** (MATLAB Online R2026b, 2026-12-06), course file `06_speech_noise_0dB.wav`. Student to add listening note |
 | 10 | MATLAB Signal Processing Onramp | MathWorks online course | – | – | **Student only** (take the course yourself, submit certificate) |
 | 11 | Image Processing Onramp | MathWorks online course | – | `certificates/` | **Student only** (upload your own certificate) |
-| 12 | Lab 1 — Image as 2D Signal | MATLAB (teacher code + screenshots + reflections) | Image Proc. TB | `Lab01/` | Pending |
-| 13 | Lab 2 — 2D Convolution & FIR Filters | MATLAB | Image Proc. TB | `Lab02/` | Pending |
-| 14 | Lab 3 — Frequency-Domain Filtering (fft2) | MATLAB | Image Proc. TB | `Lab03/` | Pending |
-| 15 | Lab 4 — Noise and Filtering | MATLAB | Image Proc. TB | `Lab04/` | Pending |
-| 16 | Lab 5 — Edge Detection and Segmentation | MATLAB | Image Proc. TB | `Lab05/` | Pending |
+| 12 | Lab 1 — Image as 2D Signal | MATLAB (teacher code + screenshots + reflections) | Image Proc. TB | `Lab01/` | **Tested** (MATLAB Online R2026b, 2026-12-06), figures + explanations in README |
+| 13 | Lab 2 — 2D Convolution & FIR Filters | MATLAB | Image Proc. TB | `Lab02/` | **Tested** (MATLAB Online R2026b, 2026-12-06), figures + explanations in README |
+| 14 | Lab 3 — Frequency-Domain Filtering (fft2) | MATLAB | Image Proc. TB | `Lab03/` | **Tested** (MATLAB Online R2026b, 2026-12-06), figures + explanations in README |
+| 15 | Lab 4 — Noise and Filtering | MATLAB | Image Proc. TB | `Lab04/` | **Tested** (MATLAB Online R2026b, 2026-12-06), figures + explanations in README |
+| 16 | Lab 5 — Edge Detection and Segmentation | MATLAB | Image Proc. TB | `Lab05/` | **Tested** (MATLAB Online R2026b, 2026-12-06), figures + explanations in README |
 | 17 | Lab 6 — Mini Project: Integrated Pipeline | MATLAB | Image Proc. TB + **your own image** | `Lab06/` | Blocked (own image) |
 | 18 | Lab 7 — Traditional vs AI (Wiener vs DnCNN) | MATLAB | Image Proc. + Deep Learning TB | `Lab07/` | Pending |
 | 19 | Lab 8 — Hybrid K-means + SqueezeNet | MATLAB | Image Proc. + Deep Learning TB + SqueezeNet | `Lab08/` | Pending |
