@@ -69,7 +69,8 @@ figure; tiledlayout(1, 5, 'TileSpacing', 'compact');
 names = {'Original', 'imadjust', 'gamma 0.5', 'gamma 2', 'histeq'};
 imgs  = {P, Padj, Pg05, Pg2, Peq};
 for k = 1:5
-    nexttile; imhist(imgs{k}); title(names{k});
+    [cnt, xb] = imhist(imgs{k});
+    nexttile; bar(xb, cnt, 1, 'EdgeColor', 'none'); xlim([0 255]); title(names{k});
     fprintf('%-9s mean %5.1f  std %5.1f  range [%3d, %3d]\n', names{k}, ...
         mean(double(imgs{k}(:))), std(double(imgs{k}(:))), min(imgs{k}(:)), max(imgs{k}(:)));
 end
