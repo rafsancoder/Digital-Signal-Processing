@@ -13,7 +13,8 @@ MATLAB solutions and reports for the Digital Signal Processing course (IoT engin
 | Software | Needed for |
 |---|---|
 | MATLAB R2020a or newer (developed for R2025a) | all scripts (`exportgraphics`, `tiledlayout`, `xline`) |
-| Image Processing Toolbox | Lecture 08–12 (not yet implemented) |
+| Image Processing Toolbox | image-processing labs (not yet implemented) |
+| Python 3.10 + packages in `Lab11/requirements.txt` | Lab 11 |
 | Deep Learning Toolbox | Lecture 10 and 12 (not yet implemented) |
 
 Lectures 01–04 use **base MATLAB only**.
@@ -36,12 +37,14 @@ Lectures 01–04 use **base MATLAB only**.
 | [Lecture 02 – In-class](Lecture02/InClass_Audio_Sampling/) | Sampling a 7 kHz tone, FFT spectra | Implemented, not tested |
 | [Lecture 03](Lecture03/) | Convolution, moving-average filters | Implemented, not tested |
 | [Lecture 04](Lecture04/) | Z-transform, delay, FIR filter | Implemented, not tested |
-| Lecture 08 Ex 1–7, Lecture 10–12 labs | Image processing | Pending |
+| [Lab 11 – Studded Tire Checkpoint](Lab11/) | Classical image processing vs YOLO, robustness study (Python) | **Tested** – notebook executed, real results |
+| Other Moodle labs and assignments | Image processing, Fourier, filtering | Pending – see tracker |
 
 "Not tested" means the script has not yet been run in MATLAB. The detailed status and the analysis of every assignment are in [ASSIGNMENT_TRACKER.md](ASSIGNMENT_TRACKER.md).
 
 ## Source attribution
 
-- Assignment requirements were reconstructed from the public repository [eurusfox-24/Digital-Signal-Processing-CourseRepo](https://github.com/eurusfox-24/Digital-Signal-Processing-CourseRepo). That repository has no license, so no code, figures or images were copied from it. All code here was written independently.
+- Assignment requirements come from the official course pages on Savonia Moodle (DSP 2026). Lab 11 uses the teacher-provided starter notebook, dataset and model; the dataset and model are not redistributed here.
+- The Lecture 01–04 drafts were first planned from the public repository [eurusfox-24/Digital-Signal-Processing-CourseRepo](https://github.com/eurusfox-24/Digital-Signal-Processing-CourseRepo). That repository has no license, so no code, figures or images were copied from it. All code here was written independently.
 - Theory follows A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., and the MathWorks MATLAB documentation.
 - Code and documentation were drafted with the help of Claude (Anthropic). See the "AI assistance" section in each assignment.

@@ -43,3 +43,9 @@ secrets*.json
 *token*.txt
 
 # Note: results/*.png and results/*.csv are deliverables and ARE committed.
+
+# Lab 11: dataset and generated images are not committed (see Lab11/data/README.md)
+Lab11/data/*
+!Lab11/data/README.md
+*.pt
+*.zip

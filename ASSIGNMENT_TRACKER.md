@@ -49,7 +49,7 @@ Status legend: Pending · In progress · Implemented · Tested · Completed · B
 | 22 | Individual Assignment — Audio Analysis and AI (choose A/B/C) | **Python notebook** | Python, lecture notebook + audio ZIP from Moodle | `AudioAI/` | Pending. **Can be tested without MATLAB** |
 | 23 | Individual Assignment — Image Processing Fundamentals (choose A/B/C) | MATLAB Live Script + PDF | Image Proc. TB | `ImageFundamentals/` | Pending |
 | 24 | In-class exercises (6 exercises) | MATLAB Live Script + PDF | Image Proc. TB | `exercises/` | Pending |
-| 25 | LAB 11 — Studded Tire Checkpoint (classical vs YOLO, final project) | **Python notebook** | Python, OpenCV, scikit-image, scikit-learn, Ultralytics; dataset ZIP + `best.pt` + starter notebook on Moodle | `Lab11/` | Pending. **Can be tested without MATLAB** |
+| 25 | LAB 11 — Studded Tire Checkpoint (classical vs YOLO, final project) | **Python notebook** | Python, OpenCV, scikit-image, scikit-learn, Ultralytics | `Lab11/` | **Tested** (executed end-to-end 2026-12-06; all self-checks PASS). Optional bonus not attempted |
 | 26 | Project GitHub Link Submission | Moodle link | – | – | **Due within ~9 h of 2026-12-06 (≈ 23:00 local)**. Student submits the link |
 
 Quizzes and final exams (Practice Quiz, Final Exam A/B) are for the student only and are not covered here.
