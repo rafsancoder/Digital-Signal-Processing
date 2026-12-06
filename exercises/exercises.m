@@ -34,12 +34,13 @@ fprintf('Std of difference between the two downsampled images: %.1f grey levels\
     std(double(Id_plain(:)) - double(Id_resize(:))));
 
 %% Exercise 1: answers
-% *Bit depth.* 4 bits (16 levels) still looks almost normal: only smooth
-% areas such as the sky show bands. At 2 bits (4 levels) the image is
-% strongly posterized, but the cameraman, the camera and the tripod are still
-% easy to recognize. At 1 bit (2 levels) it is a black-and-white silhouette:
-% the shapes are still recognizable, but the face, the coat texture and the
-% buildings in the background are gone. So I stop recognizing *details* at
+% *Bit depth.* At 4 bits (16 levels) the image looks almost the same as
+% 8 bits; the steps are only visible in smooth areas such as the sky when
+% you zoom in. At 2 bits (4 levels) it is strongly posterized, but the
+% cameraman, the camera and the tripod are still easy to recognize. At 1 bit
+% (2 levels, shown as two grey values) only a two-tone silhouette is left:
+% the dark coat and tripod against a light sky, while the face, the coat
+% texture and the buildings are gone. So I stop recognizing *details* at
 % 2 bits and the *scene* only at 1 bit.
 %
 % *Aliasing.* Both versions are 32 x 32. Taking every 8th pixel without a
@@ -112,9 +113,9 @@ fprintf('Distinct grey levels in the enlarged patch: nearest %d, bicubic %d\n', 
 %% Exercise 3: answers
 % *Which method looks best?* pout.tif only uses grey levels 74...224 (std
 % 23.2), so it looks flat. imadjust stretches the range to 0...255 (std 69.5)
-% and histeq spreads the histogram almost evenly (std 74.8). histeq gives
-% the strongest contrast, but it also makes the background patchy. I think
-% imadjust looks the most natural. Gamma 0.5 brightens (mean 110 -> 167) but
+% and histeq spreads it over the whole range (std 74.8). histeq gives
+% the strongest contrast but looks harsher; I think imadjust looks the most
+% natural. Gamma 0.5 brightens (mean 110 -> 167) but
 % squeezes everything into 137...239, so it looks washed out; gamma 2 darkens
 % (mean 50).
 %
@@ -250,21 +251,35 @@ for k = 1:num
 end
 hold off; title(sprintf('%d labelled coins (number and area in px)', num));
 
+% Check: fill the holes BEFORE opening, so the ring of the dark coin is
+% filled before imopen can break it
+BWalt = bwareaopen(imopen(imfill(BW0, 'holes'), strel('disk', 3)), 100);
+statsAlt = regionprops(BWalt, 'Area', 'Centroid');
+cAlt = vertcat(statsAlt.Centroid);
+[~, i5] = min(hypot(cAlt(:,1) - cent(5,1), cAlt(:,2) - cent(5,2)));
+fprintf('imfill before imopen: %d objects, coin at (%d, %d) now %d px (was %d px)\n', ...
+    numel(statsAlt), round(cAlt(i5,1)), round(cAlt(i5,2)), statsAlt(i5).Area, area(5));
+
 %% Exercise 6: answers
-% *Which step removed which artifact?* (counts from the table printed
-% above) imopen with a disk of radius 3 removes small bright specks and
-% thin bridges; after it 11 objects are left, with 11 hole pixels inside
-% them. imfill fills those holes (dark spots on the coin faces) without
-% changing the number of objects. bwareaopen(100) removes the last small
-% object that is not a coin, leaving 10 objects.
+% *Which step removed which artifact?* Otsu (level 0.494) gives 15
+% objects and 863 hole pixels. Most of the holes belong to coin 5 (top
+% centre, label 5 in the figure): this coin is darker than the threshold,
+% so only its bright relief survives, as a broken ring with holes. imopen
+% (disk, radius 3) removes the small bright specks (15 -> 11 objects), but
+% it also breaks that ring open, so its holes are no longer enclosed
+% (863 -> 11 hole pixels). imfill then fills only the last 11 hole pixels,
+% and bwareaopen(100) removes one remaining speck (11 -> 10 objects).
 %
-% *Which coin is the largest?* Coin 4 at (120, 209) with 2737 px. The coins
-% fall into two size groups: about 1850...1900 px (dimes) and about
-% 2500...2740 px (nickels).
+% *Which coin is the largest?* Coin 4 at (120, 209) with 2737 px. The
+% coins fall into two size groups: about 1850...1900 px (coins 2, 9, 10,
+% the dimes) and about 2500...2740 px (the nickels). Coin 5 measures only
+% 440 px, but that is a segmentation error, not a small coin: in the photo
+% it is a whole coin, only darker than the others. The check
+% above shows the effect of the step order: with imfill *before* imopen the
+% same coin is measured again (see the printed area). Otherwise a local
+% threshold (adaptthresh) would be needed for the dark coin.
 %
-% *Do touching coins merge?* No: the coins in coins.png do not touch, so
-% each coin is its own region. If they touched, Otsu + imfill would join
-% them into one region and the area would be wrong; that would need
-% imerode or a watershed to split them.
-%
-% COIN5_NOTE
+% *Do touching coins merge?* No: in coins.png the coins do not touch, so
+% each coin is its own region (10 regions for 10 coins). If they touched,
+% Otsu + imfill would join them into one region with a wrong area; that
+% would need imerode or a watershed to split them.
